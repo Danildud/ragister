@@ -78,32 +78,57 @@
             font-size: 13px;
         }
 
+        /* CONTAINER LIQUID TAB SWITCHER */
         .mode-switcher {
             display: flex;
-            background: var(--bg-input);
-            padding: 4px;
-            border-radius: 12px;
+            background: rgba(30, 41, 59, 0.7);
+            padding: 6px;
+            border-radius: 14px;
             border: 1px solid var(--border);
+            position: relative;
+            z-index: 1;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        /* KAPSUL GRADASI SLIDER DENGAN EFEK ELASTIS (BOUNCE) */
+        .mode-slider-indicator {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            bottom: 6px;
+            width: calc(50% - 6px);
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+            border-radius: 10px;
+            z-index: -1;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+            transition: transform 0.45s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+        }
+
+        /* Aturan Pergeseran Kapsul ke Kanan */
+        .mode-switcher.collect-active .mode-slider-indicator {
+            transform: translateX(100%);
         }
 
         .tab-btn {
-            background: transparent;
+            background: transparent !important;
             color: var(--text-muted);
             border: none;
-            padding: 8px 16px;
+            padding: 10px 20px;
             font-size: 13px;
-            font-weight: 600;
-            border-radius: 8px;
+            font-weight: 700;
+            border-radius: 10px;
             cursor: pointer;
             display: flex;
             align-items: center;
             gap: 8px;
+            width: 150px;
+            justify-content: center;
+            z-index: 2;
         }
 
         .tab-btn.active {
-            background: var(--primary);
-            color: white;
-            box-shadow: 0 4px 12px var(--primary-glow);
+            color: #ffffff !important;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
         }
 
         .status-badge {
@@ -164,6 +189,9 @@
             width: 100% !important;
             height: 100% !important;
             object-fit: cover;
+        }
+
+        .mirror-effect {
             transform: scaleX(-1);
         }
 
@@ -209,6 +237,12 @@
             gap: 10px;
         }
 
+        .camera-action-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
         .action-btn {
             width: 100%;
             color: white;
@@ -241,6 +275,7 @@
         }
         .toggle-cam-btn:hover {
             background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
         }
 
         .action-btn:hover {
@@ -296,7 +331,6 @@
             opacity: 0.3;
         }
 
-        /* TAMPILAN PREMIUM KARTU INFORMASI PRODUK + GAMBAR ASLI */
         .marketplace-card {
             background: rgba(30, 41, 59, 0.3);
             border: 1px solid var(--border);
@@ -329,70 +363,19 @@
             margin-bottom: 5px;
         }
 
-        .platform-tag {
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
+        .platform-tag { font-weight: 700; display: flex; align-items: center; gap: 6px; }
         .tkp-theme { color: var(--tokopedia); }
         .shp-theme { color: var(--shopee); }
-
-        .vendor-shop {
-            color: var(--text-muted);
-            background: rgba(255,255,255,0.04);
-            padding: 2px 8px;
-            border-radius: 4px;
-        }
-
-        .card-price {
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 6px;
-        }
-
-        .card-desc {
-            font-size: 12.5px;
-            color: var(--text-muted);
-            line-height: 1.4;
-            margin: 0 0 10px 0;
-        }
-
-        .card-footer-flex {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .card-rating {
-            font-size: 12px;
-            color: #fbbf24;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .market-link-btn {
-            text-decoration: none;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 6px 12px;
-            border-radius: 6px;
-            color: white;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
+        .vendor-shop { color: var(--text-muted); background: rgba(255,255,255,0.04); padding: 2px 8px; border-radius: 4px; }
+        .card-price { font-size: 20px; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
+        .card-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; margin: 0 0 10px 0; }
+        .card-footer-flex { display: flex; justify-content: space-between; align-items: center; }
+        .card-rating { font-size: 12px; color: #fbbf24; display: flex; align-items: center; gap: 4px; }
+        .market-link-btn { text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 6px; color: white; display: inline-flex; align-items: center; gap: 6px; }
         .tkp-btn { background: var(--tokopedia); }
         .shp-btn { background: var(--shopee); }
         .market-link-btn:hover { opacity: 0.9; transform: scale(1.02); }
-
-        @media (max-width: 950px) {
-            .workspace-grid { grid-template-columns: 1fr; }
-            .camera-card { width: 100%; }
-        }
+        @media (max-width: 950px) { .workspace-grid { grid-template-columns: 1fr; } .camera-card { width: 100%; } }
     </style>
 </head>
 <body>
@@ -404,9 +387,14 @@
                 <p>Integrasi Pintar Google Teachable Machine & API Marketplace Hub</p>
             </div>
             
-            <div class="mode-switcher">
-                <button id="tab-scan" class="tab-btn active" onclick="switchMode('scan')"><i class="fa-solid fa-camera"></i> Scan Mode</button>
-                <button id="tab-collect" class="tab-btn" onclick="switchMode('collect')"><i class="fa-solid fa-rotate"></i> 360° Data Collector</button>
+            <div class="mode-switcher" id="mode-panel-switcher">
+                <div class="mode-slider-indicator"></div>
+                <button id="tab-scan" class="tab-btn active" onclick="switchMode('scan')">
+                    <i class="fa-solid fa-camera"></i> Scan Mode
+                </button>
+                <button id="tab-collect" class="tab-btn" onclick="switchMode('collect')">
+                    <i class="fa-solid fa-rotate"></i> 360° Collector
+                </button>
             </div>
         </header>
 
@@ -424,14 +412,18 @@
                     <div id="media-element-container"></div>
                     <div class="countdown-popup" id="countdown-hud">3</div>
                 </div>
-                
                 <div class="camera-controls">
                     <button class="action-btn btn-start" id="main-action-trigger" onclick="handlePrimaryAction()">
                         <i class="fa-solid fa-play" id="btn-icon"></i> <span id="btn-text-context">START</span>
                     </button>
-                    <button class="action-btn toggle-cam-btn" id="toggle-cam-trigger" onclick="toggleCameraHardware()">
-                        <i class="fa-solid fa-video-slash"></i> <span>Turn Off Camera</span>
-                    </button>
+                    <div class="camera-action-row">
+                        <button class="action-btn toggle-cam-btn" id="toggle-cam-trigger" onclick="toggleCameraHardware()">
+                            <i class="fa-solid fa-video-slash"></i> <span>Turn Off</span>
+                        </button>
+                        <button class="action-btn toggle-cam-btn" id="switch-cam-trigger" onclick="switchCameraFacingMode()">
+                            <i class="fa-solid fa-camera-rotate"></i> <span>Switch Cam</span>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -440,7 +432,6 @@
                     <h3 class="panel-title" id="output-title-context">Sistem Standby</h3>
                     <div class="accuracy-tag" id="accuracy-indicator">0% Match</div>
                 </div>
-                
                 <div id="dynamic-render-target" style="display: flex; flex-direction: column; height: 100%; width: 100%;">
                     <div class="empty-placeholder">
                         <i class="fa-solid fa-cube"></i>
@@ -455,116 +446,78 @@
     <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
 
     <script>
-        // SINKRONISASI TAUTAN CLOUD MODEL TEACHABLE MACHINE USER
         const LINK_TEACHABLE_CLOUD = "https://teachablemachine.withgoogle.com/models/Zwr8UE_AK/";
+        let currentMode = 'scan'; let tmModel, tmWebcam, maxPredictions;
+        let isScannerLoopActive = false; let isCameraHardwareOn = true; let currentFacingMode = 'user'; 
+        let htmlNativeStream = null; let recordedFrames = []; const framesLimit = 40; let frameCounter = 0; let loopTimer;
 
-        let currentMode = 'scan'; 
-        let tmModel, tmWebcam, maxPredictions;
-        let isScannerLoopActive = false; 
-        let isCameraHardwareOn = true; 
-        let htmlNativeStream = null;
-
-        let recordedFrames = [];
-        const framesLimit = 40;
-        let frameCounter = 0;
-        let loopTimer;
-
-        window.addEventListener('load', () => {
-            initializeSystemEngine();
-        });
-
-        async function initializeSystemEngine() {
-            setButtonState("start", "START");
-            await bootScanMode();
-        }
+        window.addEventListener('load', () => { initializeSystemEngine(); });
+        async function initializeSystemEngine() { setButtonState("start", "START"); await bootScanMode(); }
 
         function setButtonState(stateType, text) {
             const btn = document.getElementById("main-action-trigger");
             const icon = document.getElementById("btn-icon");
             const txt = document.getElementById("btn-text-context");
-            
-            txt.innerText = text;
-            btn.className = "action-btn"; 
-            
-            if (stateType === "start") {
-                btn.classList.add("btn-start");
-                icon.className = "fa-solid fa-play";
-            } else if (stateType === "danger") {
-                btn.classList.add("btn-danger");
-                icon.className = "fa-solid fa-triangle-exclamation";
-            } else {
-                btn.classList.add("btn-start");
-                icon.className = "fa-solid fa-arrows-rotate";
-            }
+            txt.innerText = text; btn.className = "action-btn"; 
+            if (stateType === "start") { btn.classList.add("btn-start"); icon.className = "fa-solid fa-play"; }
+            else if (stateType === "danger") { btn.classList.add("btn-danger"); icon.className = "fa-solid fa-triangle-exclamation"; }
+            else { btn.classList.add("btn-start"); icon.className = "fa-solid fa-arrows-rotate"; }
         }
 
         async function updateSystemStatus(text, color = "#0ea5e9") {
             const label = document.getElementById("system-status");
             const dot = document.getElementById("system-dot");
-            label.innerText = text;
-            label.style.color = color;
-            dot.style.background = color;
+            label.innerText = text; label.style.color = color; dot.style.background = color;
         }
 
         async function toggleCameraHardware() {
             const toggleBtn = document.getElementById("toggle-cam-trigger");
-            
             if (isCameraHardwareOn) {
-                stopAllActiveStreams();
-                isCameraHardwareOn = false;
-                toggleBtn.innerHTML = `<i class="fa-solid fa-video"></i> <span>Turn On Camera</span>`;
+                stopAllActiveStreams(); isCameraHardwareOn = false;
+                toggleBtn.innerHTML = `<i class="fa-solid fa-video"></i> <span>Turn On</span>`;
                 updateSystemStatus("Kamera Dimatikan (Standby Mode)", "#ef4444");
-                document.getElementById("media-element-container").innerHTML = `
-                    <div style="display:flex; align-items:center; justify-content:center; height:100%; color:var(--text-muted); font-size:13px;">
-                        <p><i class="fa-solid fa-video-slash"></i> Kamera Offline</p>
-                    </div>`;
+                document.getElementById("media-element-container").innerHTML = `<div style="display:flex; align-items:center; justify-content:center; height:100%; color:var(--text-muted); font-size:13px;"><p><i class="fa-solid fa-video-slash"></i> Kamera Offline</p></div>`;
             } else {
-                isCameraHardwareOn = true;
-                toggleBtn.innerHTML = `<i class="fa-solid fa-video-slash"></i> <span>Turn Off Camera</span>`;
-                resetUIDisplay();
-                if (currentMode === 'scan') {
-                    await bootScanMode();
-                } else {
-                    await bootCollectorMode();
-                }
+                isCameraHardwareOn = true; toggleBtn.innerHTML = `<i class="fa-solid fa-video-slash"></i> <span>Turn Off</span>`;
+                resetUIDisplay(); if (currentMode === 'scan') { await bootScanMode(); } else { await bootCollectorMode(); }
             }
+        }
+
+        // 🔄 LOGIKA SWITCH KAMERA HARDWARE SECARA NYATA
+        async function switchCameraFacingMode() {
+            if (!isCameraHardwareOn) return;
+            currentFacingMode = (currentFacingMode === 'user') ? 'environment' : 'user';
+            const lensaName = (currentFacingMode === 'user') ? "Selfie (Depan)" : "Utama (Belakang)";
+            updateSystemStatus(`Mengaktifkan Lensa ${lensaName}...`, "#f59e0b");
+            isScannerLoopActive = false;
+            if (tmWebcam) { try { await tmWebcam.stop(); tmWebcam = null; } catch(e){} }
+            if (htmlNativeStream) { htmlNativeStream.getTracks().forEach(track => track.stop()); htmlNativeStream = null; }
+            document.getElementById("media-element-container").innerHTML = "";
+            if (currentMode === 'scan') { await bootScanMode(); isScannerLoopActive = true; setButtonState("normal", "PINDAI ULANG BARANG"); } 
+            else { await bootCollectorMode(); }
         }
 
         async function switchMode(targetMode) {
-            if (currentMode === targetMode) return;
-            currentMode = targetMode;
+            if (currentMode === targetMode) return; currentMode = targetMode;
+            
+            // JALANKAN ANIMASI LIQUID SLIDER KAPSUL
+            const switcherBox = document.getElementById("mode-panel-switcher");
+            if (targetMode === 'collect') { switcherBox.classList.add("collect-active"); } 
+            else { switcherBox.classList.remove("collect-active"); }
 
-            stopAllActiveStreams();
-            resetUIDisplay();
-
+            stopAllActiveStreams(); resetUIDisplay(); isCameraHardwareOn = true;
+            document.getElementById("toggle-cam-trigger").innerHTML = `<i class="fa-solid fa-video-slash"></i> <span>Turn Off</span>`;
             document.getElementById("tab-scan").classList.toggle("active", targetMode === 'scan');
             document.getElementById("tab-collect").classList.toggle("active", targetMode === 'collect');
 
-            isCameraHardwareOn = true;
-            document.getElementById("toggle-cam-trigger").innerHTML = `<i class="fa-solid fa-video-slash"></i> <span>Turn Off Camera</span>`;
-
-            if (targetMode === 'scan') {
-                setButtonState("start", "START");
-                document.getElementById("laser-bar").style.display = "block";
-                await bootScanMode();
-            } else {
-                setButtonState("normal", "Mulai Sesi Rekam 360°");
-                document.getElementById("laser-bar").style.display = "none";
-                await bootCollectorMode();
-            }
+            if (targetMode === 'scan') { setButtonState("start", "START"); document.getElementById("laser-bar").style.display = "block"; await bootScanMode(); } 
+            else { setButtonState("normal", "Mulai Sesi Rekam 360°"); document.getElementById("laser-bar").style.display = "none"; await bootCollectorMode(); }
         }
 
         function stopAllActiveStreams() {
-            clearInterval(loopTimer);
-            isScannerLoopActive = false;
-            
-            if (tmWebcam) {
-                try { tmWebcam.stop(); } catch(e){}
-            }
-            if (htmlNativeStream) {
-                htmlNativeStream.getTracks().forEach(track => track.stop());
-                htmlNativeStream = null;
-            }
+            clearInterval(loopTimer); isScannerLoopActive = false;
+            if (tmWebcam) { try { tmWebcam.stop(); } catch(e){} }
+            if (htmlNativeStream) { htmlNativeStream.getTracks().forEach(track => track.stop()); htmlNativeStream = null; }
             document.getElementById("media-element-container").innerHTML = "";
         }
 
@@ -572,50 +525,34 @@
             document.getElementById("laser-bar").style.animationPlayState = "running";
             document.getElementById("accuracy-indicator").style.display = "none";
             document.getElementById("output-title-context").innerText = "Sistem Standby";
-            document.getElementById("dynamic-render-target").innerHTML = `
-                <div class="empty-placeholder">
-                    <i class="fa-solid fa-cube"></i>
-                    <p>Menunggu objek masuk area tangkapan lensa...</p>
-                </div>`;
+            document.getElementById("dynamic-render-target").innerHTML = `<div class="empty-placeholder"><i class="fa-solid fa-cube"></i><p>Menunggu objek masuk area tangkapan lensa...</p></div>`;
         }
 
         async function bootScanMode() {
             if (!isCameraHardwareOn) return;
-            updateSystemStatus("Memuat Jaringan Otak AI...", "#f59e0b");
             document.getElementById("media-element-container").innerHTML = "";
-            
             try {
-                tmModel = await tmImage.load(LINK_TEACHABLE_CLOUD + "model.json", LINK_TEACHABLE_CLOUD + "metadata.json");
-                maxPredictions = tmModel.getTotalClasses();
-
-                tmWebcam = new tmImage.Webcam(400, 400, true);
-                await tmWebcam.setup(); 
-                await tmWebcam.play();
-
+                if (!tmModel) {
+                    updateSystemStatus("Memuat Jaringan Otak AI...", "#f59e0b");
+                    tmModel = await tmImage.load(LINK_TEACHABLE_CLOUD + "model.json", LINK_TEACHABLE_CLOUD + "metadata.json");
+                    maxPredictions = tmModel.getTotalClasses();
+                }
+                tmWebcam = new tmImage.Webcam(400, 400, false);
+                await tmWebcam.setup({ facingMode: currentFacingMode }); await tmWebcam.play();
                 const mediaContainer = document.getElementById("media-element-container");
-                mediaContainer.innerHTML = ""; 
-                mediaContainer.appendChild(tmWebcam.canvas);
-
-                tmWebcam.canvas.style.width = "100%";
-                tmWebcam.canvas.style.height = "100%";
-                tmWebcam.canvas.style.objectFit = "cover";
-
-                updateSystemStatus("Sistem Scan Aktif: Kamera Siap", "#10b981");
+                mediaContainer.innerHTML = ""; mediaContainer.appendChild(tmWebcam.canvas);
+                if (currentFacingMode === 'user') { tmWebcam.canvas.classList.add("mirror-effect"); } 
+                else { tmWebcam.canvas.classList.remove("mirror-effect"); }
+                tmWebcam.canvas.style.width = "100%"; tmWebcam.canvas.style.height = "100%"; tmWebcam.canvas.style.objectFit = "cover";
+                const lensaAktif = (currentFacingMode === 'user') ? "Selfie" : "Utama Belakang";
+                updateSystemStatus(`Sistem Aktif (Kamera ${lensaAktif})`, "#10b981");
                 window.requestAnimationFrame(scanEngineLoop);
-            } catch (err) {
-                updateSystemStatus("❌ Gagal Memuat Model AI Teachable! Cek Jaringan.", "#ef4444");
-                setButtonState("danger", "TRY AGAIN");
-            }
+            } catch (err) { updateSystemStatus("❌ Gagal Mengakses Kamera HP.", "#ef4444"); }
         }
 
         async function scanEngineLoop() {
             if (currentMode !== 'scan' || !isCameraHardwareOn) return;
-            if (tmWebcam && tmWebcam.canvas) {
-                tmWebcam.update();
-                if (isScannerLoopActive) {
-                    await evaluationFrameData();
-                }
-            }
+            if (tmWebcam && tmWebcam.canvas) { tmWebcam.update(); if (isScannerLoopActive) { await evaluationFrameData(); } }
             window.requestAnimationFrame(scanEngineLoop);
         }
 
@@ -624,14 +561,13 @@
             for (let i = 0; i < maxPredictions; i++) {
                 const confScore = predictions[i].probability.toFixed(2);
                 const classLabel = predictions[i].className;
-
-                if (confScore > 0.85 && classLabel.toLowerCase() !== "background") {
-                    isScannerLoopActive = false; 
-                    document.getElementById("laser-bar").style.animationPlayState = "paused";
-                    updateSystemStatus(`Terdeteksi: "${classLabel}"! Menarik API...`, "#f59e0b");
-                    
-                    await requestMarketplaceDataGateway(classLabel, confScore);
-                    break;
+                if (confScore > 0.85) {
+                    if (classLabel.toLowerCase() === "background") { updateSystemStatus("Kamera Kosong (Menunggu Objek Fisik Masuk)", "#0ea5e9"); break; } 
+                    else {
+                        isScannerLoopActive = false; document.getElementById("laser-bar").style.animationPlayState = "paused";
+                        updateSystemStatus(`Terdeteksi: "${classLabel}"! Menarik API...`, "#f59e0b");
+                        await requestMarketplaceDataGateway(classLabel, confScore); break;
+                    }
                 }
             }
         }
@@ -639,185 +575,101 @@
         async function requestMarketplaceDataGateway(label, score) {
             try {
                 const fetchReq = await fetch('http://localhost:5000/api/search-marketplace', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ ai_label: label })
                 });
                 const response = await fetchReq.json();
-
                 if (response.status === "success") {
                     document.getElementById("output-title-context").innerText = response.product_title;
                     const badge = document.getElementById("accuracy-indicator");
-                    badge.innerText = `${Math.round(score * 100)}% Match`;
-                    badge.style.display = "block";
-
-                    updateSystemStatus("Komparasi Berhasil Ditampilkan", "#10b981");
-                    setButtonState("normal", "PINDAI ULANG BARANG");
-
+                    badge.innerText = `${Math.round(score * 100)}% Match`; badge.style.display = "block";
+                    updateSystemStatus("Komparasi Berhasil Ditampilkan", "#10b981"); setButtonState("normal", "PINDAI ULANG BARANG");
                     document.getElementById("dynamic-render-target").innerHTML = `
                         <div class="marketplace-card">
-                            <img src="${response.tokopedia.product_img}" class="market-img-frame" alt="Tokopedia Item">
+                            <img src="${response.tokopedia.product_img}" class="market-img-frame" alt="Tokopedia">
                             <div class="market-info-content">
-                                <div class="card-meta">
-                                    <span class="platform-tag tkp-theme"><i class="fa-solid fa-bag-shopping"></i> Tokopedia</span>
-                                    <span class="vendor-shop"><i class="fa-solid fa-store"></i> ${response.tokopedia.shop}</span>
-                                </div>
+                                <div class="card-meta"><span class="platform-tag tkp-theme"><i class="fa-solid fa-bag-shopping"></i> Tokopedia</span><span class="vendor-shop"><i class="fa-solid fa-store"></i> ${response.tokopedia.shop}</span></div>
                                 <div class="card-price">Rp ${response.tokopedia.price.toLocaleString('id-ID')}</div>
                                 <div class="card-desc">${response.tokopedia.desc}</div>
-                                <div class="card-footer-flex">
-                                    <div class="card-rating"><i class="fa-solid fa-star"></i> Hub: ${response.tokopedia.rating}</div>
-                                    <a href="${response.tokopedia.product_url}" target="_blank" class="market-link-btn tkp-btn">
-                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Tokopedia
-                                    </a>
-                                </div>
+                                <div class="card-footer-flex"><div class="card-rating"><i class="fa-solid fa-star"></i> Hub: ${response.tokopedia.rating}</div><a href="${response.tokopedia.product_url}" target="_blank" class="market-link-btn tkp-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Tokopedia</a></div>
                             </div>
                         </div>
-                        
                         <div class="marketplace-card">
-                            <img src="${response.shopee.product_img}" class="market-img-frame" alt="Shopee Item">
+                            <img src="${response.shopee.product_img}" class="market-img-frame" alt="Shopee">
                             <div class="market-info-content">
-                                <div class="card-meta">
-                                    <span class="platform-tag shp-theme"><i class="fa-solid fa-basket-shopping"></i> Shopee</span>
-                                    <span class="vendor-shop"><i class="fa-solid fa-store"></i> ${response.shopee.shop}</span>
-                                </div>
+                                <div class="card-meta"><span class="platform-tag shp-theme"><i class="fa-solid fa-basket-shopping"></i> Shopee</span><span class="vendor-shop"><i class="fa-solid fa-store"></i> ${response.shopee.shop}</span></div>
                                 <div class="card-price">Rp ${response.shopee.price.toLocaleString('id-ID')}</div>
                                 <div class="card-desc">${response.shopee.desc}</div>
-                                <div class="card-footer-flex">
-                                    <div class="card-rating"><i class="fa-solid fa-star"></i> Hub: ${response.shopee.rating}</div>
-                                    <a href="${response.shopee.product_url}" target="_blank" class="market-link-btn shp-btn">
-                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Shopee
-                                    </a>
-                                </div>
+                                <div class="card-footer-flex"><div class="card-rating"><i class="fa-solid fa-star"></i> Hub: ${response.shopee.rating}</div><a href="${response.shopee.product_url}" target="_blank" class="market-link-btn shp-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Shopee</a></div>
                             </div>
                         </div>`;
                 }
-            } catch (err) {
-                updateSystemStatus("❌ Gagal Terhubung ke Backend Flask (app.py mati).", "#ef4444");
-                setButtonState("danger", "TRY AGAIN");
-            }
+            } catch (err) { updateSystemStatus("❌ Gagal Terhubung ke API Server.", "#ef4444"); setButtonState("danger", "TRY AGAIN"); }
         }
 
         async function bootCollectorMode() {
             if (!isCameraHardwareOn) return;
-            updateSystemStatus("Menginisialisasi Kamera Studio...", "#f59e0b");
-            document.getElementById("output-title-context").innerText = "Studio Perekaman";
             document.getElementById("media-element-container").innerHTML = "";
-
             try {
                 const videoElement = document.createElement("video");
-                videoElement.id = "native-video-stream";
-                videoElement.autoplay = true;
-                videoElement.playsInline = true;
-
-                htmlNativeStream = await navigator.mediaDevices.getUserMedia({ video: { width: 400, height: 400 } });
-                videoElement.srcObject = htmlNativeStream;
-
-                document.getElementById("media-element-container").appendChild(videoElement);
+                videoElement.id = "native-video-stream"; videoElement.autoplay = true; videoElement.playsInline = true;
+                htmlNativeStream = await navigator.mediaDevices.getUserMedia({ video: { width: 400, height: 400, facingMode: currentFacingMode } });
+                videoElement.srcObject = htmlNativeStream; document.getElementById("media-element-container").appendChild(videoElement);
+                if (currentFacingMode === 'user') { videoElement.classList.add("mirror-effect"); } 
+                else { videoElement.classList.remove("mirror-effect"); }
                 updateSystemStatus("Studio Siap Rekam", "#10b981");
-            } catch(e) {
-                updateSystemStatus("❌ Akses Kamera Ditolak Browser.", "#ef4444");
-            }
+            } catch(e) { updateSystemStatus("❌ Akses Kamera Ditolak.", "#ef4444"); }
         }
 
         function triggerCollectorSequence() {
-            if (!isCameraHardwareOn) {
-                alert("Harap aktifkan hardware kamera terlebih dahulu!");
-                return;
-            }
-            const triggerBtn = document.getElementById("main-action-trigger");
-            const countdownHud = document.getElementById("countdown-hud");
-            triggerBtn.disabled = true;
-            
-            let timeRemaining = 3;
-            countdownHud.innerText = timeRemaining;
-            countdownHud.classList.add("show");
+            if (!isCameraHardwareOn) { alert("Harap aktifkan kamera!"); return; }
+            const triggerBtn = document.getElementById("main-action-trigger"); const countdownHud = document.getElementById("countdown-hud");
+            triggerBtn.disabled = true; let timeRemaining = 3; countdownHud.innerText = timeRemaining; countdownHud.classList.add("show");
             updateSystemStatus("⚠️ Bersiap... Pegang objek Anda.", "#f59e0b");
-
             const timer = setInterval(() => {
                 timeRemaining--;
-                if (timeRemaining > 0) {
-                    countdownHud.innerText = timeRemaining;
-                } else if (timeRemaining === 0) {
-                    countdownHud.innerText = "START!";
-                    countdownHud.style.color = "#10b981";
-                    document.getElementById("dynamic-render-target").innerHTML = `
-                        <div class="empty-placeholder" style="color: #10b981;">
-                            <i class="fa-solid fa-arrows-spin fa-spin"></i>
-                            <p><b>STUDIO RECORDING ACTIVE!</b><br>Silakan putar produk Anda secara melingkar perlahan.</p>
-                        </div>`;
-                } else {
-                    clearInterval(timer);
-                    countdownHud.classList.remove("show");
-                    countdownHud.style.color = "var(--warning)";
-                    runSnapshotCaptureLoop();
-                }
+                if (timeRemaining > 0) { countdownHud.innerText = timeRemaining; } 
+                else if (timeRemaining === 0) { countdownHud.innerText = "START!"; countdownHud.style.color = "#10b981"; document.getElementById("dynamic-render-target").innerHTML = `<div class="empty-placeholder" style="color:#10b981;"><i class="fa-solid fa-arrows-spin fa-spin"></i><p><b>RECORDING ACTIVE!</b><br>Putar produk melingkar perlahan.</p></div>`; } 
+                else { clearInterval(timer); countdownHud.classList.remove("show"); countdownHud.style.color = "var(--warning)"; runSnapshotCaptureLoop(); }
             }, 1000);
         }
 
         function runSnapshotCaptureLoop() {
-            frameCounter = 0;
-            recordedFrames = [];
+            frameCounter = 0; recordedFrames = [];
             const nativeVideo = document.getElementById("native-video-stream");
-            const dummyCanvas = document.createElement("canvas");
-            dummyCanvas.width = 400;
-            dummyCanvas.height = 400;
-            const dummyCtx = dummyCanvas.getContext("2d");
-
+            const dummyCanvas = document.createElement("canvas"); dummyCanvas.width = 400; dummyCanvas.height = 400; const dummyCtx = dummyCanvas.getContext("2d");
             loopTimer = setInterval(async () => {
-                if (frameCounter >= framesLimit) {
-                    clearInterval(loopTimer);
-                    updateSystemStatus("Perekaman Berhasil di-Buffer!", "#10b981");
-                    document.getElementById("main-action-trigger").disabled = false;
-                    await transitDataToFlaskServer();
-                    return;
-                }
-                dummyCtx.drawImage(nativeVideo, 0, 0, 400, 400);
-                recordedFrames.push(dummyCanvas.toDataURL('image/jpeg', 0.85));
-                frameCounter++;
-                updateSystemStatus("📸 Merekam Frame [" + frameCounter + "/" + framesLimit + "]", "#0ea5e9");
+                if (frameCounter >= framesLimit) { clearInterval(loopTimer); updateSystemStatus("Perekaman Berhasil!", "#10b981"); document.getElementById("main-action-trigger").disabled = false; await transitDataToFlaskServer(); return; }
+                if (currentFacingMode === 'user') { dummyCtx.clearRect(0, 0, 400, 400); dummyCtx.save(); dummyCtx.translate(400, 0); dummyCtx.scale(-1, 1); dummyCtx.drawImage(nativeVideo, 0, 0, 400, 400); dummyCtx.restore(); } 
+                else { dummyCtx.drawImage(nativeVideo, 0, 0, 400, 400); }
+                recordedFrames.push(dummyCanvas.toDataURL('image/jpeg', 0.85)); frameCounter++; updateSystemStatus("📸 Merekam Frame [" + frameCounter + "/" + framesLimit + "]", "#0ea5e9");
             }, 100);
         }
 
         async function transitDataToFlaskServer() {
-            // ALUR OTOMATISASI DATASET BARU KE KELOMPOK TEACHABLE
-            const labelFolder = prompt("Sesi Rekam Selesai! Beri nama folder (Gunakan huruf kecil & underscore, misal: saus_belibis_saus_cabe_extra_pedas):");
-            if (!labelFolder || labelFolder.trim() === "") {
-                updateSystemStatus("⚠️ Penyimpanan Dibatalkan.", "#f59e0b");
-                return;
+            const labelFolder = prompt("Sesi Rekam Selesai! Beri nama produk (Gunakan huruf kecil & underscore, misal: m200_korek):");
+            if (!labelFolder || labelFolder.trim() === "") { updateSystemStatus("⚠️ Penyimpanan Dibatalkan.", "#f59e0b"); return; }
+            updateSystemStatus("📦 Mengompres dataset ke file ZIP...", "#f59e0b");
+            if (typeof JSZip === "undefined") {
+                const script = document.createElement("script"); script.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"; document.head.appendChild(script);
+                await new Promise(resolve => setTimeout(resolve, 1000));
             }
-            updateSystemStatus("💾 Menyimpan Berkas ke PC...", "#f59e0b");
             try {
-                const req = await fetch('http://localhost:5000/api/save-dataset', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ product_name: labelFolder.trim(), images: recordedFrames })
-                });
-                const res = await req.json();
-                if (res.status === "success") {
-                    updateSystemStatus(`🎉 Folder "${labelFolder}" tersimpan di C:\\xampp\\htdocs\\ragister\\collected_datasets\\`, "#10b981");
-                    alert(`Dataset berhasil diekspor otomatis!\n\nLangkah Kelompok Anda:\n1. Buka website Teachable Machine\n2. Tarik (drag-and-drop) file dari folder 'collected_datasets/${labelFolder}' ke class baru Anda.\n3. Klik Train & Update Cloud Link!`);
-                }
-            } catch (err) {
-                updateSystemStatus("❌ Hubungan ke Backend Terputus.", "#ef4444");
-            }
+                const zip = new JSZip(); const folder = zip.folder(labelFolder.trim());
+                recordedFrames.forEach((base64Data, index) => { const dataClean = base64Data.split(',')[1]; folder.file(`${labelFolder.trim()}_${index + 1}.jpg`, dataClean, {base64: true}); });
+                const content = await zip.generateAsync({type: "blob"});
+                const downloadLink = document.createElement("a"); downloadLink.href = URL.createObjectURL(content); downloadLink.download = `${labelFolder.trim()}_dataset_360.zip`;
+                document.body.appendChild(downloadLink); downloadLink.click(); document.body.removeChild(downloadLink);
+                updateSystemStatus(`🎉 Sukses mengunduh file ZIP!`, "#10b981");
+                alert("File ZIP 40 foto produk berhasil terdownload di HP Anda! Kirim ke laptop untuk ditarik ke Teachable Machine.");
+            } catch (err) { updateSystemStatus("❌ Gagal membuat file ZIP.", "#ef4444"); }
         }
 
         function handlePrimaryAction() {
-            if (!isCameraHardwareOn) {
-                alert("Nyalakan kamera terlebih dahulu!");
-                return;
-            }
+            if (!isCameraHardwareOn) { alert("Nyalakan kamera!"); return; }
             const currentText = document.getElementById("btn-text-context").innerText;
-            if (currentMode === 'scan') {
-                if (currentText === "START" || currentText === "TRY AGAIN" || currentText === "PINDAI ULANG BARANG") {
-                    resetUIDisplay();
-                    isScannerLoopActive = true; 
-                    updateSystemStatus("Status: Sedang Memindai... Dekatkan Produk!", "#0ea5e9");
-                    setButtonState("normal", "PINDAI ULANG BARANG");
-                }
-            } else {
-                triggerCollectorSequence();
-            }
+            if (currentMode === 'scan') { if (currentText === "START" || currentText === "TRY AGAIN" || currentText === "PINDAI ULANG BARANG") { resetUIDisplay(); isScannerLoopActive = true; updateSystemStatus("Status: Memindai Objek...", "#0ea5e9"); setButtonState("normal", "PINDAI ULANG BARANG"); } } 
+            else { triggerCollectorSequence(); }
         }
     </script>
 </body>
