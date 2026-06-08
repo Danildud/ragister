@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Visual Shopping Assistant & Dataset Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #080c14;
+            --bg-card: #0f172a;
+            --bg-input: #1e293b;
+            --primary: #0ea5e9;
+            --primary-glow: rgba(14, 165, 233, 0.25);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --tokopedia: #42b549;
+            --shopee: #ee4d2d;
+            --text-main: #f8fafc;
+            --text-muted: #64748b;
+            --border: rgba(255, 255, 255, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: var(--bg-dark); 
+            color: var(--text-main); 
+            margin: 0; 
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dashboard-container { 
+            width: 100%;
+            max-width: 1200px;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            padding: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header-title h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 0 5px 0;
+            background: linear-gradient(135deg, #fff 30%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-title p {
+            color: var(--text-muted);
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .mode-switcher {
+            display: flex;
+            background: var(--bg-input);
+            padding: 4px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        .status-badge {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.5); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(14, 165, 233, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
+        }
+
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: 450px 1fr;
+            gap: 30px;
+        }
+
+        .camera-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .viewport-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #04060a;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .viewport-wrapper video, .viewport-wrapper canvas {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover;
+            transform: scaleX(-1);
+        }
+
+        .scan-laser {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+            box-shadow: 0 0 10px var(--primary);
+            animation: scanHorizontal 2.5s linear infinite;
+            z-index: 5;
+        }
+
+        @keyframes scanHorizontal {
+            0% { top: 0%; }
+            50% { top: 100%; }
+            100% { top: 0%; }
+        }
+
+        .countdown-popup {
+            position: absolute;
+            inset: 0;
+            background: rgba(4, 6, 10, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 80px;
+            font-weight: 700;
+            color: var(--warning);
+            z-index: 10;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .countdown-popup.show {
+            opacity: 1;
+        }
+
+        .camera-controls {
+            width: 100%;
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .action-btn {
+            width: 100%;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .action-btn.btn-start {
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        .action-btn.btn-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        .toggle-cam-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+        }
+        .toggle-cam-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .dynamic-panel {
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            min-height: 480px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .panel-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .accuracy-tag {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .empty-placeholder {
+            margin: auto;
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 320px;
+        }
+
+        .empty-placeholder i {
+            font-size: 40px;
+            margin-bottom: 15px;
+            opacity: 0.3;
+        }
+
+        .marketplace-card {
+            background: rgba(30, 41, 59, 0.3);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .market-img-frame {
+            width: 90px;
+            height: 90px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: #04060a;
+        }
+
+        .market-info-content {
+            flex: 1;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .platform-tag {
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tkp-theme { color: var(--tokopedia); }
+        .shp-theme { color: var(--shopee); }
+
+        .vendor-shop {
+            color: var(--text-muted);
+            background: rgba(255,255,255,0.04);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .card-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .card-desc {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin: 0 0 10px 0;
+        }
+
+        .card-footer-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-rating {
+            font-size: 12px;
+            color: #fbbf24;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .market-link-btn {
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 6px;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .tkp-btn { background: var(--tokopedia); }
+        .shp-btn { background: var(--shopee); }
+        .market-link-btn:hover { opacity: 0.9; transform: scale(1.02); }
+
+        @media (max-width: 950px) {
+            .workspace-grid { grid-template-columns: 1fr; }
+            .camera-card { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <header>
+            <div class="header-title">
+                <h1><i class="fa-solid fa-brain"></i> OmniScan Vision Dashboard</h1>
+                <p>Integrasi Pintar Google Teachable Machine & API Marketplace Hub</p>
+            </div>
+            
+            <div class="mode-switcher">
+                <button id="tab-scan" class="tab-btn active" onclick="switchMode('scan')"><i class="fa-solid fa-camera"></i> Scan Mode</button>
+                <button id="tab-collect" class="tab-btn" onclick="switchMode('collect')"><i class="fa-solid fa-rotate"></i> 360° Data Collector</button>
+            </div>
+        </header>
+
+        <div style="margin-bottom: 25px; text-align: left;">
+            <div class="status-badge">
+                <div class="status-dot" id="system-dot"></div>
+                <span id="system-status">Menghubungkan Modul Kamera...</span>
+            </div>
+        </div>
+
+        <div class="workspace-grid">
+            <div class="camera-card">
+                <div class="viewport-wrapper" id="camera-viewport-box">
+                    <div class="scan-laser" id="laser-bar"></div>
+                    <div id="media-element-container"></div>
+                    <div class="countdown-popup" id="countdown-hud">3</div>
+                </div>
+                
+                <div class="camera-controls">
+                    <button class="action-btn btn-start" id="main-action-trigger" onclick="handlePrimaryAction()">
+                        <i class="fa-solid fa-play" id="btn-icon"></i> <span id="btn-text-context">START</span>
+                    </button>
+                    <button class="action-btn toggle-cam-btn" id="toggle-cam-trigger" onclick="toggleCameraHardware()">
+                        <i class="fa-solid fa-video-slash"></i> <span>Turn Off Camera</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="dynamic-panel">
+                <div class="panel-header">
+                    <h3 class="panel-title" id="output-title-context">Sistem Standby</h3>
+                    <div class="accuracy-tag" id="accuracy-indicator">0% Match</div>
+                </div>
+                
+                <div id="dynamic-render-target" style="display: flex; flex-direction: column; height: 100%; width: 100%;">
+                    <div class="empty-placeholder">
+                        <i class="fa-solid fa-cube"></i>
+                        <p>Silakan letakkan objek fisik di depan kamera untuk memulai pemindaian bertenaga kecerdasan buatan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+
+    <script>
+        // SINKRONISASI TAUTAN CLOW MODEL ASLI USER YANG BARU
+        const LINK_TEACHABLE_CLOUD = "https://teachablemachine.withgoogle.com/models/Zwr8UE_AK/";
+
+        let currentMode = 'scan'; 
+        let tmModel, tmWebcam, maxPredictions;
+        let isScannerLoopActive = false; 
+        let isCameraHardwareOn = true; 
+        let htmlNativeStream = null;
+
+        let recordedFrames = [];
+        const framesLimit = 40;
+        let frameCounter = 0;
+        let loopTimer;
+
+        window.addEventListener('load', () => {
+            initializeSystemEngine();
+        });
+
+        async function initializeSystemEngine() {
+            setButtonState("start", "START");
+            await bootScanMode();
+        }
+
+        function setButtonState(stateType, text) {
+            const btn = document.getElementById("main-action-trigger");
+            const icon = document.getElementById("btn-icon");
+            const txt = document.getElementById("btn-text-context");
+            
+            txt.innerText = text;
+            btn.className = "action-btn"; 
+            
+            if (stateType === "start") {
+                btn.classList.add("btn-start");
+                icon.className = "fa-solid fa-play";
+            } else if (stateType === "danger") {
+                btn.classList.add("btn-danger");
+                icon.className = "fa-solid fa-triangle-exclamation";
+            } else {
+                btn.classList.add("btn-start");
+                icon.className = "fa-solid fa-arrows-rotate";
+            }
+        }
+
+        async function updateSystemStatus(text, color = "#0ea5e9") {
+            const label = document.getElementById("system-status");
+            const dot = document.getElementById("system-dot");
+            label.innerText = text;
+            label.style.color = color;
+            dot.style.background = color;
+        }
+
+        async function toggleCameraHardware() {
+            const toggleBtn = document.getElementById("toggle-cam-trigger");
+            
+            if (isCameraHardwareOn) {
+                stopAllActiveStreams();
+                isCameraHardwareOn = false;
+                toggleBtn.innerHTML = `<i class="fa-solid fa-video"></i> <span>Turn On Camera</span>`;
+                updateSystemStatus("Kamera Dimatikan (Standby Mode)", "#ef4444");
+                document.getElementById("media-element-container").innerHTML = `
+                    <div style="display:flex; align-items:center; justify-content:center; height:100%; color:var(--text-muted); font-size:13px;">
+                        <p><i class="fa-solid fa-video-slash"></i> Kamera Offline</p>
+                    </div>`;
+            } else {
+                isCameraHardwareOn = true;
+                toggleBtn.innerHTML = `<i class="fa-solid fa-video-slash"></i> <span>Turn Off Camera</span>`;
+                resetUIDisplay();
+                if (currentMode === 'scan') {
+                    await bootScanMode();
+                } else {
+                    await bootCollectorMode();
+                }
+            }
+        }
+
+        async function switchMode(targetMode) {
+            if (currentMode === targetMode) return;
+            currentMode = targetMode;
+
+            stopAllActiveStreams();
+            resetUIDisplay();
+
+            document.getElementById("tab-scan").classList.toggle("active", targetMode === 'scan');
+            document.getElementById("tab-collect").classList.toggle("active", targetMode === 'collect');
+
+            isCameraHardwareOn = true;
+            document.getElementById("toggle-cam-trigger").innerHTML = `<i class="fa-solid fa-video-slash"></i> <span>Turn Off Camera</span>`;
+
+            if (targetMode === 'scan') {
+                setButtonState("start", "START");
+                document.getElementById("laser-bar").style.display = "block";
+                await bootScanMode();
+            } else {
+                setButtonState("normal", "Mulai Sesi Rekam 360°");
+                document.getElementById("laser-bar").style.display = "none";
+                await bootCollectorMode();
+            }
+        }
+
+        function stopAllActiveStreams() {
+            clearInterval(loopTimer);
+            isScannerLoopActive = false;
+            
+            if (tmWebcam) {
+                try { tmWebcam.stop(); } catch(e){}
+            }
+            if (htmlNativeStream) {
+                htmlNativeStream.getTracks().forEach(track => track.stop());
+                htmlNativeStream = null;
+            }
+            document.getElementById("media-element-container").innerHTML = "";
+        }
+
+        function resetUIDisplay() {
+            document.getElementById("laser-bar").style.animationPlayState = "running";
+            document.getElementById("accuracy-indicator").style.display = "none";
+            document.getElementById("output-title-context").innerText = "Sistem Standby";
+            document.getElementById("dynamic-render-target").innerHTML = `
+                <div class="empty-placeholder">
+                    <i class="fa-solid fa-cube"></i>
+                    <p>Menunggu objek masuk area tangkapan lensa...</p>
+                </div>`;
+        }
+
+        async function bootScanMode() {
+            if (!isCameraHardwareOn) return;
+            updateSystemStatus("Memuat Jaringan Otak AI...", "#f59e0b");
+            document.getElementById("media-element-container").innerHTML = "";
+            
+            try {
+                tmModel = await tmImage.load(LINK_TEACHABLE_CLOUD + "model.json", LINK_TEACHABLE_CLOUD + "metadata.json");
+                maxPredictions = tmModel.getTotalClasses();
+
+                tmWebcam = new tmImage.Webcam(400, 400, true);
+                await tmWebcam.setup(); 
+                await tmWebcam.play();
+
+                const mediaContainer = document.getElementById("media-element-container");
+                mediaContainer.innerHTML = ""; 
+                mediaContainer.appendChild(tmWebcam.canvas);
+
+                tmWebcam.canvas.style.width = "100%";
+                tmWebcam.canvas.style.height = "100%";
+                tmWebcam.canvas.style.objectFit = "cover";
+
+                updateSystemStatus("Sistem Scan Aktif: Kamera Siap", "#10b981");
+                window.requestAnimationFrame(scanEngineLoop);
+            } catch (err) {
+                updateSystemStatus("❌ Gagal Memuat Model AI Teachable! Cek Jaringan.", "#ef4444");
+                setButtonState("danger", "TRY AGAIN");
+            }
+        }
+
+        async function scanEngineLoop() {
+            if (currentMode !== 'scan' || !isCameraHardwareOn) return;
+            if (tmWebcam && tmWebcam.canvas) {
+                tmWebcam.update();
+                if (isScannerLoopActive) {
+                    await evaluationFrameData();
+                }
+            }
+            window.requestAnimationFrame(scanEngineLoop);
+        }
+
+        async function evaluationFrameData() {
+            const predictions = await tmModel.predict(tmWebcam.canvas);
+            for (let i = 0; i < maxPredictions; i++) {
+                const confScore = predictions[i].probability.toFixed(2);
+                const classLabel = predictions[i].className;
+
+                // ⚠️ BLOCK LOGIKA MANAJEMEN BACKGROUND HANDLER KELOMPOK (Mencegah false alarm saat kosong)
+                if (confScore > 0.85) {
+                    if (classLabel.toLowerCase() === "background") {
+                        // Jika terdeteksi background kosong, perbarui info HUD saja tanpa interupsi API
+                        updateSystemStatus("Kamera Kosong (Menunggu Objek Fisik Masuk)", "#0ea5e9");
+                        break;
+                    } else {
+                        // Jika yang masuk adalah produk valid, kunci scanner dan tembak API
+                        isScannerLoopActive = false; 
+                        document.getElementById("laser-bar").style.animationPlayState = "paused";
+                        updateSystemStatus(`Terdeteksi: "${classLabel}"! Menarik API...`, "#f59e0b");
+                        await requestMarketplaceDataGateway(classLabel, confScore);
+                        break;
+                    }
+                }
+            }
+        }
+
+        async function requestMarketplaceDataGateway(label, score) {
+            try {
+                const fetchReq = await fetch('https://omniscan-backend.onrender.com/api/search-marketplace', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ai_label: label })
+                });
+                const response = await fetchReq.json();
+
+                if (response.status === "success") {
+                    document.getElementById("output-title-context").innerText = response.product_title;
+                    const badge = document.getElementById("accuracy-indicator");
+                    badge.innerText = `${Math.round(score * 100)}% Match`;
+                    badge.style.display = "block";
+
+                    updateSystemStatus("Komparasi Berhasil Ditampilkan", "#10b981");
+                    setButtonState("normal", "PINDAI ULANG BARANG");
+
+                    document.getElementById("dynamic-render-target").innerHTML = `
+                        <div class="marketplace-card">
+                            <img src="${response.tokopedia.product_img}" class="market-img-frame" alt="Tokopedia Item">
+                            <div class="market-info-content">
+                                <div class="card-meta">
+                                    <span class="platform-tag tkp-theme"><i class="fa-solid fa-bag-shopping"></i> Tokopedia</span>
+                                    <span class="vendor-shop"><i class="fa-solid fa-store"></i> ${response.tokopedia.shop}</span>
+                                </div>
+                                <div class="card-price">Rp ${response.tokopedia.price.toLocaleString('id-ID')}</div>
+                                <div class="card-desc">${response.tokopedia.desc}</div>
+                                <div class="card-footer-flex">
+                                    <div class="card-rating"><i class="fa-solid fa-star"></i> Hub: ${response.tokopedia.rating}</div>
+                                    <a href="${response.tokopedia.product_url}" target="_blank" class="market-link-btn tkp-btn">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Tokopedia
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="marketplace-card">
+                            <img src="${response.shopee.product_img}" class="market-img-frame" alt="Shopee Item">
+                            <div class="market-info-content">
+                                <div class="card-meta">
+                                    <span class="platform-tag shp-theme"><i class="fa-solid fa-basket-shopping"></i> Shopee</span>
+                                    <span class="vendor-shop"><i class="fa-solid fa-store"></i> ${response.shopee.shop}</span>
+                                </div>
+                                <div class="card-price">Rp ${response.shopee.price.toLocaleString('id-ID')}</div>
+                                <div class="card-desc">${response.shopee.desc}</div>
+                                <div class="card-footer-flex">
+                                    <div class="card-rating"><i class="fa-solid fa-star"></i> Hub: ${response.shopee.rating}</div>
+                                    <a href="${response.shopee.product_url}" target="_blank" class="market-link-btn shp-btn">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Shopee
+                                    </a>
+                                </div>
+                            </div>
+                        </div>`;
+                }
+            } catch (err) {
+                updateSystemStatus("❌ Gagal Terhubung ke Backend Flask (app.py mati).", "#ef4444");
+                setButtonState("danger", "TRY AGAIN");
+            }
+        }
+
+        async function bootCollectorMode() {
+            if (!isCameraHardwareOn) return;
+            updateSystemStatus("Menginisialisasi Kamera Studio...", "#f59e0b");
+            document.getElementById("output-title-context").innerText = "Studio Perekaman";
+            document.getElementById("media-element-container").innerHTML = "";
+
+            try {
+                const videoElement = document.createElement("video");
+                videoElement.id = "native-video-stream";
+                videoElement.autoplay = true;
+                videoElement.playsInline = true;
+
+                htmlNativeStream = await navigator.mediaDevices.getUserMedia({ video: { width: 400, height: 400 } });
+                videoElement.srcObject = htmlNativeStream;
+
+                document.getElementById("media-element-container").appendChild(videoElement);
+                updateSystemStatus("Studio Siap Rekam", "#10b981");
+            } catch(e) {
+                updateSystemStatus("❌ Akses Kamera Ditolak Browser.", "#ef4444");
+            }
+        }
+
+        function triggerCollectorSequence() {
+            if (!isCameraHardwareOn) {
+                alert("Harap aktifkan hardware kamera terlebih dahulu!");
+                return;
+            }
+            const triggerBtn = document.getElementById("main-action-trigger");
+            const countdownHud = document.getElementById("countdown-hud");
+            triggerBtn.disabled = true;
+            
+            let timeRemaining = 3;
+            countdownHud.innerText = timeRemaining;
+            countdownHud.classList.add("show");
+            updateSystemStatus("⚠️ Bersiap... Pegang objek Anda.", "#f59e0b");
+
+            const timer = setInterval(() => {
+                timeRemaining--;
+                if (timeRemaining > 0) {
+                    countdownHud.innerText = timeRemaining;
+                } else if (timeRemaining === 0) {
+                    countdownHud.innerText = "START!";
+                    countdownHud.style.color = "#10b981";
+                    document.getElementById("dynamic-render-target").innerHTML = `
+                        <div class="empty-placeholder" style="color: #10b981;">
+                            <i class="fa-solid fa-arrows-spin fa-spin"></i>
+                            <p><b>STUDIO RECORDING ACTIVE!</b><br>Silakan putar produk Anda secara melingkar perlahan.</p>
+                        </div>`;
+                } else {
+                    clearInterval(timer);
+                    countdownHud.classList.remove("show");
+                    countdownHud.style.color = "var(--warning)";
+                    runSnapshotCaptureLoop();
+                }
+            }, 1000);
+        }
+
+        function runSnapshotCaptureLoop() {
+            frameCounter = 0;
+            recordedFrames = [];
+            const nativeVideo = document.getElementById("native-video-stream");
+            const dummyCanvas = document.createElement("canvas");
+            dummyCanvas.width = 400;
+            dummyCanvas.height = 400;
+            const dummyCtx = dummyCanvas.getContext("2d");
+
+            loopTimer = setInterval(async () => {
+                if (frameCounter >= framesLimit) {
+                    clearInterval(loopTimer);
+                    updateSystemStatus("Perekaman Berhasil di-Buffer!", "#10b981");
+                    document.getElementById("main-action-trigger").disabled = false;
+                    await transitDataToFlaskServer();
+                    return;
+                }
+                dummyCtx.drawImage(nativeVideo, 0, 0, 400, 400);
+                recordedFrames.push(dummyCanvas.toDataURL('image/jpeg', 0.85));
+                frameCounter++;
+                updateSystemStatus("📸 Merekam Frame [" + frameCounter + "/" + framesLimit + "]", "#0ea5e9");
+            }, 100);
+        }
+
+        async function transitDataToFlaskServer() {
+            const labelFolder = prompt("Sesi Rekam Selesai! Beri nama folder (Gunakan huruf kecil & underscore, misal: saus_belibis_saus_cabe_extra_pedas):");
+            if (!labelFolder || labelFolder.trim() === "") {
+                updateSystemStatus("⚠️ Penyimpanan Dibatalkan.", "#f59e0b");
+                return;
+            }
+            updateSystemStatus("💾 Menyimpan Berkas ke PC...", "#f59e0b");
+            try {
+                const req = await fetch('http://localhost:5000/api/save-dataset', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ product_name: labelFolder.trim(), images: recordedFrames })
+                });
+                const res = await req.json();
+                if (res.status === "success") {
+                    updateSystemStatus(`🎉 Folder "${labelFolder}" tersimpan di C:\\xampp\\htdocs\\ragister\\collected_datasets\\`, "#10b981");
+                    alert(`Dataset berhasil diekspor otomatis!\n\nSilakan drag folder baru tersebut ke Teachable Machine kelompok Anda.`);
+                }
+            } catch (err) {
+                updateSystemStatus("❌ Hubungan ke Backend Terputus.", "#ef4444");
+            }
+        }
+
+        function handlePrimaryAction() {
+            if (!isCameraHardwareOn) {
+                alert("Nyalakan kamera terlebih dahulu!");
+                return;
+            }
+            const currentText = document.getElementById("btn-text-context").innerText;
+            if (currentMode === 'scan') {
+                if (currentText === "START" || currentText === "TRY AGAIN" || currentText === "PINDAI ULANG BARANG") {
+                    resetUIDisplay();
+                    isScannerLoopActive = true; 
+                    updateSystemStatus("Status: Sedang Memindai... Dekatkan Produk!", "#0ea5e9");
+                    setButtonState("normal", "PINDAI ULANG BARANG");
+                }
+            } else {
+                triggerCollectorSequence();
+            }
+        }
+    </script>
+</body>
+</html>
